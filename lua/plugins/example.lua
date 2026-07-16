@@ -77,7 +77,7 @@ return {
 
   -- ensure mason installs tools (including ruff)
   {
-    "williamboman/mason.nvim",
+    "mason-org/mason.nvim",
     opts = function(_, opts)
       vim.list_extend(opts.ensure_installed or {}, {
         "ruff",
@@ -85,6 +85,7 @@ return {
         "shellcheck",
         "shfmt",
         "flake8",
+        "elixir-ls",
       })
     end,
   },
