@@ -69,6 +69,12 @@ return {
   -- typescript extra
   { import = "lazyvim.plugins.extras.lang.typescript" },
 
+  -- go extra (gopls, dap-go, golangci-lint, conform, neotest)
+  { import = "lazyvim.plugins.extras.lang.go" },
+
+  -- zig extra (zls, treesitter, neotest)
+  { import = "lazyvim.plugins.extras.lang.zig" },
+
   -- ensure mason installs tools (including ruff)
   {
     "williamboman/mason.nvim",
