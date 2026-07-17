@@ -60,21 +60,6 @@ return {
     },
   },
 
-  -- use mini.starter instead of alpha
-  { import = "lazyvim.plugins.extras.ui.mini-starter" },
-
-  -- add jsonls and schemastore
-  { import = "lazyvim.plugins.extras.lang.json" },
-
-  -- typescript extra
-  { import = "lazyvim.plugins.extras.lang.typescript" },
-
-  -- go extra (gopls, dap-go, golangci-lint, conform, neotest)
-  { import = "lazyvim.plugins.extras.lang.go" },
-
-  -- zig extra (zls, treesitter, neotest)
-  { import = "lazyvim.plugins.extras.lang.zig" },
-
   -- ensure mason installs tools (including ruff)
   {
     "mason-org/mason.nvim",
