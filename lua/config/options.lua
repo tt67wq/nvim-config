@@ -2,6 +2,9 @@
 -- Default options that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/options.lua
 -- Add any additional options here
 
+-- Auto-reload files changed outside Neovim
+vim.opt.autoread = true
+
 -- Remove GUI scrollbars/menus/toolbars to maximize usable area
 vim.opt.guioptions:remove({ "m", "T", "r", "L" })
 
