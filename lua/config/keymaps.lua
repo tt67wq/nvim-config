@@ -3,8 +3,4 @@
 -- Add any additional keymaps here
 
 -- Copy file real path to clipboard
-vim.keymap.set("n", "<leader>yp", function()
-  local path = vim.fn.expand("%:p")
-  vim.fn.setreg("+", path)
-  vim.notify('Copied: ' .. path)
-end, { desc = "Copy file real path" })
+
