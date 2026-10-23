@@ -1,35 +1,4 @@
 return {
-  -- pyright with venv auto-detection
-  {
-    "neovim/nvim-lspconfig",
-    opts = {
-      servers = {
-        pyright = {
-          settings = {
-            python = {
-              pythonPath = (function()
-                local venv = os.getenv("VIRTUAL_ENV")
-                if venv then
-                  return vim.fn.expand(venv .. "/bin/python")
-                end
-                local p3 = vim.fn.exepath("python3")
-                if p3 ~= "" then
-                  return p3
-                end
-                return vim.fn.exepath("python")
-              end)(),
-              analysis = {
-                autoSearchPaths = true,
-                useLibraryCodeForTypes = true,
-                diagnosticMode = "openFilesOnly",
-              },
-            },
-          },
-        },
-      },
-    },
-  },
-
   -- ruff formatter for Python, auto-format on save
   {
     "stevearc/conform.nvim",

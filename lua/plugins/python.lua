@@ -15,6 +15,16 @@ local function find_venv_python()
       end
     end
   end
+
+  -- fallback: activated virtualenv outside the project root
+  local env_venv = os.getenv("VIRTUAL_ENV")
+  if env_venv then
+    local python = env_venv .. "/bin/python"
+    if vim.fn.executable(python) == 1 then
+      return python
+    end
+  end
+
   return nil
 end
 
@@ -31,6 +41,11 @@ return {
         settings = {
           python = {
             pythonPath = python,
+            analysis = {
+              autoSearchPaths = true,
+              useLibraryCodeForTypes = true,
+              diagnosticMode = "openFilesOnly",
+            },
           },
         },
       },
