@@ -1,9 +1,5 @@
-tt.*
-.tests
-doc/tags
-debug
-.repro
-foo.*
+.DS_Store
 *.log
 .pi/logs
 data
+doc/tags
