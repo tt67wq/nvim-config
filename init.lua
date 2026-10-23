@@ -729,7 +729,7 @@ do
   ---@type table<string, vim.lsp.Config>
   local servers = {
     -- clangd = {},
-    -- gopls = {},
+    gopls = {}, -- Go language server (auto-installed by mason)
     -- pyright = {},
     -- tsc = {},
     --
@@ -799,6 +799,8 @@ do
   local ensure_installed = vim.tbl_keys(servers or {})
   vim.list_extend(ensure_installed, {
     -- You can add other tools here that you want Mason to install
+    'gofumpt', -- Go formatter (stricter than gofmt)
+    'goimports', -- Go import fixer
   })
 
   require('mason-tool-installer').setup { ensure_installed = ensure_installed }
@@ -823,6 +825,7 @@ do
       local enabled_filetypes = {
         -- lua = true,
         -- python = true,
+        go = true, -- formatted by gopls
       }
       if enabled_filetypes[vim.bo[bufnr].filetype] then
         return { timeout_ms = 500 }
@@ -835,6 +838,7 @@ do
     },
     -- You can also specify external formatters in here.
     formatters_by_ft = {
+      go = { 'gofumpt' }, -- ponytail: goimports timed out in non-module dirs; use gopls `gra` -> organize imports
       -- rust = { 'rustfmt' },
       -- Conform can also run multiple formatters sequentially
       -- python = { "isort", "black" },
