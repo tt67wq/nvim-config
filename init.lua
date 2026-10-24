@@ -222,7 +222,7 @@ do
   -- or just use <C-\><C-n> to exit terminal mode
   vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
 
-  -- LazyGit: open in a bottom split at the repo root, close it and jump back on exit
+  -- LazyGit: floating window (90% x 90%) at the repo root, closed on exit
   vim.keymap.set('n', '<leader>gg', function()
     if vim.fn.executable 'lazygit' == 0 then
       vim.notify('lazygit not found in PATH (brew install lazygit)', vim.log.levels.ERROR)
@@ -230,14 +230,28 @@ do
     end
     local root = vim.fs.root(0, { '.git' }) or vim.uv.cwd()
     local prev_win = vim.api.nvim_get_current_win()
-    vim.cmd 'botright new'
-    local buf = vim.api.nvim_get_current_buf()
+
+    local width = math.floor(vim.o.columns * 0.9)
+    local height = math.floor((vim.o.lines - vim.o.cmdheight) * 0.9)
+    local buf = vim.api.nvim_create_buf(false, true)
+    local win = vim.api.nvim_open_win(buf, true, {
+      relative = 'editor',
+      width = width,
+      height = height,
+      row = math.floor((vim.o.lines - vim.o.cmdheight - height) / 2),
+      col = math.floor((vim.o.columns - width) / 2),
+      style = 'minimal',
+      border = 'rounded',
+      title = ' lazygit ',
+      title_pos = 'center',
+    })
+
     vim.fn.termopen({ 'lazygit' }, {
       cwd = root,
       on_exit = function()
         vim.schedule(function()
-          if vim.api.nvim_buf_is_valid(buf) then
-            vim.api.nvim_buf_delete(buf, { force = true })
+          if vim.api.nvim_win_is_valid(win) then
+            vim.api.nvim_win_close(win, true)
           end
           if vim.api.nvim_win_is_valid(prev_win) then
             vim.api.nvim_set_current_win(prev_win)
