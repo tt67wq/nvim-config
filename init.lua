@@ -781,7 +781,11 @@ do
   local servers = {
     -- clangd = {},
     gopls = {}, -- Go language server (auto-installed by mason)
-    -- pyright = {},
+    ruff = {}, -- Python linter + import sorter (auto-installed by mason)
+
+    -- basedpyright finds the project's .venv by itself; plain pyright does not.
+    basedpyright = {}, -- Python type checker (auto-installed by mason)
+
     -- tsc = {},
     --
     -- Some languages (like rust) have entire language plugins that can be useful:
@@ -875,7 +879,7 @@ do
       -- You can specify filetypes to autoformat on save here:
       local enabled_filetypes = {
         -- lua = true,
-        -- python = true,
+        python = true, -- formatted by ruff
         go = true, -- formatted by gopls
       }
       if enabled_filetypes[vim.bo[bufnr].filetype] then
@@ -890,9 +894,9 @@ do
     -- You can also specify external formatters in here.
     formatters_by_ft = {
       go = { 'gofumpt' }, -- ponytail: goimports timed out in non-module dirs; use gopls `gra` -> organize imports
+      python = { 'ruff_format' }, -- ruff replaces black/isort
       -- rust = { 'rustfmt' },
       -- Conform can also run multiple formatters sequentially
-      -- python = { "isort", "black" },
       --
       -- You can use 'stop_after_first' to run the first available formatter from the list
       -- javascript = { "prettierd", "prettier", stop_after_first = true },
@@ -1003,7 +1007,7 @@ do
   vim.pack.add { { src = gh 'nvim-treesitter/nvim-treesitter', version = 'main' } }
 
   -- Ensure basic parsers are installed
-  local parsers = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc' }
+  local parsers = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'python', 'query', 'vim', 'vimdoc' }
   require('nvim-treesitter').install(parsers)
 
   ---@param buf integer
