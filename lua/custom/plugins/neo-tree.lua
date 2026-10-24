@@ -15,6 +15,9 @@ require('neo-tree').setup {
     window = {
       mappings = {
         ['\\'] = 'close_window',
+        -- neo-tree 默认把 <space> 映射成 toggle_node，buffer-local 映射会盖过
+        -- 全局 leader 前缀，导致树内 <leader>s... 等搜索键全部失效。置空后回落到全局映射。
+        ['<space>'] = 'none',
         -- Y 复制绝对路径
         ['Y'] = {
           function(state)
