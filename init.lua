@@ -520,6 +520,22 @@ do
   -- - sr)'  - [S]urround [R]eplace [)] [']
   require('mini.surround').setup()
 
+  -- Comment/uncomment lines and ranges.
+  --
+  -- - gc  - toggle comment on current line
+  -- - gcc - comment current line
+  -- - dgc - delete whole comment block (textobject)
+  require('mini.comment').setup()
+
+  -- Auto pairs for brackets, quotes and surrounding.
+  -- ponytail: replaces nvim-autopairs (kickstart/plugins/autopairs.lua stays unused).
+  require('mini.pairs').setup()
+
+  -- Diff mode: compare a buffer against another buffer or file.
+  -- Mappings are global but only act in diff buffers: gh/gH apply/reset hunks,
+  -- [h ]h [H ]H jump between hunks.
+  require('mini.diff').setup()
+
   -- Simple and easy statusline.
   --  You could remove this setup call if you don't like it,
   --  and try some other statusline plugin
@@ -786,6 +802,11 @@ do
     -- basedpyright finds the project's .venv by itself; plain pyright does not.
     basedpyright = {}, -- Python type checker (auto-installed by mason)
 
+    ts_ls = {}, -- TypeScript/JavaScript (auto-installed by mason)
+    rust_analyzer = {}, -- Rust (auto-installed by mason)
+    bashls = {}, -- Shell (auto-installed by mason)
+    zls = {}, -- Zig (auto-installed by mason)
+
     -- tsc = {},
     --
     -- Some languages (like rust) have entire language plugins that can be useful:
@@ -856,6 +877,8 @@ do
     -- You can add other tools here that you want Mason to install
     'gofumpt', -- Go formatter (stricter than gofmt)
     'goimports', -- Go import fixer
+    -- bashls shells out to shellcheck for diagnostics; not used as a standalone linter.
+    'shellcheck',
   })
 
   require('mason-tool-installer').setup { ensure_installed = ensure_installed }
