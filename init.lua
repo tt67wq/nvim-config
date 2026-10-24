@@ -380,6 +380,14 @@ end
 ---@return string
 local function gh(repo) return 'https://github.com/' .. repo end
 
+-- Shared dependencies, declared once so the version constraint is authoritative.
+-- ponytail: duplicate adds overwrite the lock version field (pack.lua:1024) and desync disk from lock.
+-- Must come before SECTION 5: telescope needs plenary.strings at setup time.
+vim.pack.add {
+  { src = 'https://github.com/nvim-lua/plenary.nvim', version = vim.version.range '0.1.*' },
+  { src = 'https://github.com/MunifTanjim/nui.nvim', version = vim.version.range '*' },
+}
+
 -- ============================================================
 -- SECTION 4: UI / CORE UX PLUGINS
 -- guess-indent, gitsigns, which-key, colorscheme, todo-comments, mini modules
@@ -560,7 +568,6 @@ do
 
   ---@type (string | vim.pack.Spec)[]
   local telescope_plugins = {
-    gh 'nvim-lua/plenary.nvim',
     gh 'nvim-telescope/telescope.nvim',
     gh 'nvim-telescope/telescope-ui-select.nvim',
   }
