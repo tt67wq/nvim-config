@@ -461,15 +461,7 @@ do
   }
 
   -- [[ Colorscheme ]]
-  -- You can easily change to a different colorscheme.
-  -- Change the name of the colorscheme plugin below, and then
-  -- change the command under that to load whatever the name of that colorscheme is.
-  --
-  -- If you want to see what colorschemes are already installed, you can use `:Telescope colorscheme`.
-  -- Light Tango palette (GNOME Tango, light grey based on `morning`).
-  -- Plain vimscript theme, works in a true-color terminal (gui= colors).
-  vim.pack.add { gh 'vim-scripts/tango-morning.vim' }
-  vim.cmd.colorscheme 'tango-morning'
+  -- 主题在 lua/custom/plugins/themes.lua 里管：启动随机选一个，<leader>ts 手动切换。
 
   -- Highlight todo, notes, etc in comments
   vim.pack.add { gh 'folke/todo-comments.nvim' }
