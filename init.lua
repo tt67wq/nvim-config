@@ -358,6 +358,18 @@ do
         vim.cmd 'TSUpdate'
         return
       end
+
+      -- avante 需要原生库（libAvanteTemplates / Tokenizers / RepoMap / Html2md）。
+      -- 官方预编译包在 macOS 上链接了 nix 的 libiconv，dlopen 会失败，所以本地 cargo 编译。
+      -- CARGO_NET_GIT_FETCH_WITH_CLI=true：走系统 git（cargo 内置 git 拉不动 ssh 依赖）。
+      if name == 'avante.nvim' then
+        if vim.fn.executable 'cargo' == 1 then
+          run_build(name, { 'env', 'CARGO_NET_GIT_FETCH_WITH_CLI=true', 'make', 'luajit' }, ev.data.path)
+        else
+          run_build(name, { 'bash', 'build.sh' }, ev.data.path)
+        end
+        return
+      end
     end,
   })
 end
@@ -928,6 +940,11 @@ do
       --
       -- See `:help blink-cmp-config-keymap` for defining your own keymap
       preset = 'default',
+
+      -- Tab 让给 avante 的 AI ghost text（见 lua/custom/plugins/avante.lua）。
+      -- blink 的 Tab 是 buffer-local 映射，优先级高于全局映射，必须删掉。
+      -- 补全候选改用 <c-n>/<c-p> 选、<c-y> 接受。
+      ['<Tab>'] = false,
 
       -- For more advanced Luasnip keymaps (e.g. selecting choice nodes, expansion) see:
       --    https://github.com/L3MON4D3/LuaSnip?tab=readme-ov-file#keymaps
