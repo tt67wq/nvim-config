@@ -250,12 +250,8 @@ do
       cwd = root,
       on_exit = function()
         vim.schedule(function()
-          if vim.api.nvim_win_is_valid(win) then
-            vim.api.nvim_win_close(win, true)
-          end
-          if vim.api.nvim_win_is_valid(prev_win) then
-            vim.api.nvim_set_current_win(prev_win)
-          end
+          if vim.api.nvim_win_is_valid(win) then vim.api.nvim_win_close(win, true) end
+          if vim.api.nvim_win_is_valid(prev_win) then vim.api.nvim_set_current_win(prev_win) end
         end)
       end,
     })

@@ -19,6 +19,4 @@ math.randomseed(os.time() + os.clock() * 1000 % 1000)
 vim.cmd.colorscheme(schemes[math.random(#schemes)])
 
 -- 手动切换入口：Telescope colorscheme 列表
-vim.keymap.set('n', '<leader>ts', function()
-  require('telescope.builtin').colorscheme()
-end, { desc = 'Switch [T]heme (colorscheme)' })
+vim.keymap.set('n', '<leader>ts', function() require('telescope.builtin').colorscheme() end, { desc = 'Switch [T]heme (colorscheme)' })

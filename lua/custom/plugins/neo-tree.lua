@@ -35,9 +35,7 @@ require('neo-tree').setup {
             local rel = path
             if path:find(root, 1, true) == 1 then
               rel = path:sub(#root + 2)
-              if rel == '' then
-                rel = '.'
-              end
+              if rel == '' then rel = '.' end
             end
             vim.fn.setreg('+', rel, 'c')
             vim.notify('Copied relative path: ' .. rel)

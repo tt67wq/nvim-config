@@ -12,13 +12,11 @@ vim.pack.add {
 -- AI 一次建议的行数超过文件剩余行数时 current_lines[i] 为 nil，报 "attempt to get length of local 'old_line'"。
 -- 崩在画 TO_BE_DELETED 高亮那一步，ghost text 本身已经画出来了，所以这里只吞掉这个错。
 -- ponytail: 上游修好后删掉这段。
-local Suggestion = require('avante.suggestion')
+local Suggestion = require 'avante.suggestion'
 local show = Suggestion.show
 function Suggestion:show()
   local ok, err = pcall(show, self)
-  if not ok and not tostring(err):find('old_line', 1, true) then
-    error(err)
-  end
+  if not ok and not tostring(err):find('old_line', 1, true) then error(err) end
 end
 
 require('avante').setup {
