@@ -249,11 +249,11 @@ do
       col = math.floor((vim.o.columns - width) / 2),
       style = 'minimal',
       border = 'rounded',
-      title = ' lazygit ',
+      title = ' lazygit  (Esc 退出终端模式, q 关闭) ',
       title_pos = 'center',
     })
 
-    vim.fn.termopen({ 'lazygit' }, {
+    local job = vim.fn.termopen({ 'lazygit' }, {
       cwd = root,
       on_exit = function()
         vim.schedule(function()
@@ -262,6 +262,43 @@ do
         end)
       end,
     })
+
+    -- ponytail: lazygit 失去焦点会被 gocui 挂起（清屏 + 吞掉所有按键），
+    -- 这时按 q 也送不进去。兜底都不依赖 app 有没有响应：
+    --   普通模式 q/Q：直接 jobstop + SIGKILL（on_exit 会关掉浮窗）；
+    --   终端模式 q：正常情况把 q 转给 app（它自己退）；app 被挂起时直接收工；
+    --   焦点回到 nvim 时补发一个 focus-in，把挂起的 lazygit 叫醒。
+    local function stop_lazygit()
+      local pid = vim.fn.jobpid(job)
+      vim.fn.jobstop(job) -- 先礼：SIGTERM + 关 pty
+      -- 被 SIGTSTP 挂起的进程吃不下 SIGTERM（要等它被继续），200ms 后补一刀 SIGKILL
+      vim.defer_fn(function()
+        if pid > 0 then vim.uv.kill(pid, 'sigkill') end
+      end, 200)
+    end
+
+    -- 进程状态 T = 被 SIGTSTP 挂起（不读输入，q 送进去也没用）
+    local function app_stopped()
+      local pid = vim.fn.jobpid(job)
+      if pid <= 0 then return false end
+      return vim.fn.system({ 'ps', '-o', 'stat=', '-p', pid }):gsub('%s+', ''):sub(1, 1) == 'T'
+    end
+
+    vim.keymap.set('n', 'q', stop_lazygit, { buffer = buf })
+    vim.keymap.set('n', 'Q', stop_lazygit, { buffer = buf })
+    vim.keymap.set('t', 'q', function()
+      vim.fn.chansend(job, 'q')
+      vim.defer_fn(function()
+        if vim.fn.jobwait({ job }, 0)[1] == -1 and app_stopped() then stop_lazygit() end
+      end, 300)
+    end, { buffer = buf })
+    vim.api.nvim_create_autocmd('FocusGained', {
+      group = vim.api.nvim_create_augroup('kickstart-lazygit', { clear = true }),
+      callback = function()
+        if vim.api.nvim_get_current_buf() == buf and vim.fn.jobwait({ job }, 0)[1] == -1 then vim.fn.chansend(job, '\27[I') end
+      end,
+    })
+
     vim.cmd 'startinsert'
   end, { desc = '[G]o [G]it (lazygit)' })
 
