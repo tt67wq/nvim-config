@@ -85,6 +85,13 @@ P.S. You can delete this when you're done too. It's your config now! :)
 --]]
 
 -- ============================================================
+-- SECTION 0: COMPAT SHIMS
+-- ============================================================
+-- ponytail: plenary.nvim 仍调用已弃用的 vim.tbl_flatten（nvim 0.12 报警告，0.13 移除）。
+-- 覆写成等价实现；上游修好后（plenary master 还没改）删掉这几行。
+vim.tbl_flatten = function(t) return vim.iter(t):flatten(math.huge):totable() end
+
+-- ============================================================
 -- SECTION 1: OPTIONS
 -- Core Neovim settings, leaders, options
 -- ============================================================
