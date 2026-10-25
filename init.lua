@@ -881,7 +881,7 @@ do
     'shellcheck',
   })
 
-  require('mason-tool-installer').setup { ensure_installed = ensure_installed }
+  require('mason-tool-installer').setup { ensure_installed = ensure_installed, auto_update = true }
 
   for name, server in pairs(servers) do
     vim.lsp.config(name, server)
