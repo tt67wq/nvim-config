@@ -1015,10 +1015,15 @@ do
       -- See `:help blink-cmp-config-keymap` for defining your own keymap
       preset = 'default',
 
-      -- Tab 让给 avante 的 AI ghost text（见 lua/custom/plugins/avante.lua）。
-      -- blink 的 Tab 是 buffer-local 映射，优先级高于全局映射，必须删掉。
-      -- 补全候选改用 <c-n>/<c-p> 选、<c-y> 接受。
-      ['<Tab>'] = false,
+      -- <CR> 接受补全候选：blink 的 default 预设没有 <CR> 映射，
+      -- 会被 mini.pairs 的全局 <CR> 抢走，只能插入换行。
+      -- fallback：菜单没开时回落到原本的全局映射，mini.pairs 的补全括号照常。
+      ['<CR>'] = { 'accept', 'fallback' },
+
+      -- <Tab> 接受补全候选；菜单没开时 fallback 到 avante 的全局 <Tab>（AI ghost text）。
+      -- blink 的映射是 buffer-local（InsertEnter 时写入，优先级高于全局），
+      -- 所以菜单开着时走 blink，菜单关着时走 avante。
+      ['<Tab>'] = { 'accept', 'fallback' },
 
       -- For more advanced Luasnip keymaps (e.g. selecting choice nodes, expansion) see:
       --    https://github.com/L3MON4D3/LuaSnip?tab=readme-ov-file#keymaps
