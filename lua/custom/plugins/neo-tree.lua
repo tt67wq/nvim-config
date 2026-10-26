@@ -12,6 +12,12 @@ require('neo-tree').setup {
     filtered_items = {
       visible = true, -- 默认显示隐藏文件（H 仍可切换）
     },
+    -- 打开/切换文件时自动在树里展开并定位到该文件（树已打开时才生效）。
+    -- leave_dirs_open = true：自动展开的目录保持展开，不会被下一次切换收起。
+    follow_current_file = {
+      enabled = true,
+      leave_dirs_open = true,
+    },
     window = {
       mappings = {
         ['\\'] = 'close_window',
