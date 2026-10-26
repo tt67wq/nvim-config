@@ -22,6 +22,12 @@ end
 require('avante').setup {
   provider = 'deepseek',
 
+  -- DeepSeek 已下架 deepseek-chat/deepseek-reasoner，旧名会被静默降级到 deepseek-flash。
+  -- 写死模型名，别让服务端再悄悄换。
+  providers = {
+    deepseek = { model = 'deepseek-flash' },
+  },
+
   behaviour = {
     auto_suggestions = true, -- 插入模式停顿 ~600ms 后自动出 ghost text
   },
