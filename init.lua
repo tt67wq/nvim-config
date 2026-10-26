@@ -343,6 +343,15 @@ do
     desc = 'Always edit the file even if a stale swap file exists',
     callback = function() vim.v.swapchoice = 'e' end,
   })
+
+  -- 切回 nvim 时同步磁盘上被其它进程改过的文件。
+  -- 'autoread' 只是允许重载，真正触发的是 buf_check_timestamp()，而它在 nvim 里
+  -- 只有三个调用点：:checktime、:edit、进入 buffer。所以光开着 autoread 不会自动
+  -- 刷新，打字也不会，得显式调 checktime。
+  vim.api.nvim_create_autocmd('FocusGained', {
+    desc = 'Reload buffers changed on disk when regaining focus',
+    callback = function() vim.cmd 'checktime' end,
+  })
 end
 
 -- ============================================================
