@@ -840,7 +840,24 @@ do
     ruff = {}, -- Python linter + import sorter (auto-installed by mason)
 
     -- basedpyright finds the project's .venv by itself; plain pyright does not.
-    basedpyright = {}, -- Python type checker (auto-installed by mason)
+    basedpyright = {
+      -- basedpyright 默认 recommended 模式，比 pyright 严格很多：
+      -- 一个笔误（比如漏 import）会级联出十几条 "Argument type is unknown"，
+      -- 把真正的报错淹掉。这 4 条规则是 basedpyright 独有的，pyright 根本没报。
+      -- 关掉后仍会报 reportUndefinedVariable 等真错误。
+      settings = {
+        basedpyright = {
+          analysis = {
+            diagnosticSeverityOverrides = {
+              reportUnknownArgumentType = 'none',
+              reportUnknownMemberType = 'none',
+              reportUnknownParameterType = 'none',
+              reportUnknownVariableType = 'none',
+            },
+          },
+        },
+      },
+    }, -- Python type checker (auto-installed by mason)
 
     ts_ls = {}, -- TypeScript/JavaScript (auto-installed by mason)
     rust_analyzer = {}, -- Rust (auto-installed by mason)
