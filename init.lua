@@ -334,6 +334,15 @@ do
     group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
     callback = function() vim.hl.on_yank() end,
   })
+
+  -- 遇到残留的 swap 文件时直接编辑，不要弹 E325: ATTENTION。
+  -- nvim 自带的 SwapExists 处理只在 swap 文件属于"当前用户正在运行的 nvim"时
+  -- 才自动选 (E)dit；文件是上次异常退出留下的（pid 读不出来）就会走提示分支，
+  -- 在非交互调用里直接抛 E325，把 neo-tree 打开文件打断。
+  vim.api.nvim_create_autocmd('SwapExists', {
+    desc = 'Always edit the file even if a stale swap file exists',
+    callback = function() vim.v.swapchoice = 'e' end,
+  })
 end
 
 -- ============================================================
