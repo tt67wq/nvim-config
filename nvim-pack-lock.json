@@ -6,7 +6,7 @@
       "version": "2.0.0 - 3.0.0"
     },
     "avante.nvim": {
-      "rev": "5a5b2f29cc29126692aa83ac7188087f84b27839",
+      "rev": "0b53c4e0cd61d92fa70c8a2721aa2276c1c31562",
       "src": "https://github.com/yetone/avante.nvim"
     },
     "base16-nvim": {
@@ -35,7 +35,7 @@
       "src": "https://github.com/NMAC427/guess-indent.nvim"
     },
     "mason-lspconfig.nvim": {
-      "rev": "c302d3fcaf4727ee7d48b20e7c293668ed1f6d98",
+      "rev": "a338f44149f5673882c32629697d67b0c0547aec",
       "src": "https://github.com/mason-org/mason-lspconfig.nvim"
     },
     "mason-tool-installer.nvim": {
@@ -55,7 +55,7 @@
       "src": "https://github.com/ColinKennedy/mega.logging"
     },
     "mini.nvim": {
-      "rev": "4084a97fb06593e7f3855a9c5c63f1b87ae225e3",
+      "rev": "ed8683521996657ce774e5eec9d2f9b1b5ecef82",
       "src": "https://github.com/nvim-mini/mini.nvim"
     },
     "neo-tree.nvim": {
