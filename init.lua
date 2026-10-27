@@ -344,13 +344,42 @@ do
     callback = function() vim.v.swapchoice = 'e' end,
   })
 
-  -- 切回 nvim 时同步磁盘上被其它进程改过的文件。
-  -- 'autoread' 只是允许重载，真正触发的是 buf_check_timestamp()，而它在 nvim 里
-  -- 只有三个调用点：:checktime、:edit、进入 buffer。所以光开着 autoread 不会自动
-  -- 刷新，打字也不会，得显式调 checktime。
-  vim.api.nvim_create_autocmd('FocusGained', {
-    desc = 'Reload buffers changed on disk when regaining focus',
-    callback = function() vim.cmd 'checktime' end,
+  -- 切回 nvim 时同步磁盘上被其它进程（AI agent / git checkout）改过的文件。
+  --
+  -- ':checktime' 只比 mtime+size，判定"没变"就直接跳过；而 gopls 是按 buffer 内容
+  -- 做类型检查的，buffer 里留着旧代码时它会报出 "has no field MigrateStreamV3"
+  -- 这类假错误，代码跳转也跟着失效（gopls 找不到方法在哪）。
+  -- 所以这里自己记一份磁盘上的 mtime+size，对不上就强制重载 buffer。
+  local function mark_disk_state(args)
+    local st = vim.uv.fs_stat(args.file)
+    if st then
+      vim.b[args.buf]._disk_mtime = st.mtime.sec .. ':' .. (st.mtime.nsec or 0)
+      vim.b[args.buf]._disk_size = st.size
+    end
+  end
+  vim.api.nvim_create_autocmd({ 'BufReadPost', 'BufWritePost' }, {
+    desc = 'Remember the on-disk mtime/size of each buffer',
+    callback = mark_disk_state,
+  })
+
+  local function reload_outdated_buffers()
+    for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+      if vim.api.nvim_buf_is_loaded(buf) and vim.bo[buf].buftype == '' and not vim.bo[buf].modified then
+        local path = vim.api.nvim_buf_get_name(buf)
+        local st = path ~= '' and vim.uv.fs_stat(path)
+        local mark = vim.b[buf]._disk_mtime
+        if st and mark and (mark ~= st.mtime.sec .. ':' .. (st.mtime.nsec or 0) or vim.b[buf]._disk_size ~= st.size) then
+          vim.api.nvim_buf_set_lines(buf, 0, -1, false, vim.fn.readfile(path))
+          vim.bo[buf].modified = false
+          vim.b[buf]._disk_mtime = st.mtime.sec .. ':' .. (st.mtime.nsec or 0)
+          vim.b[buf]._disk_size = st.size
+        end
+      end
+    end
+  end
+  vim.api.nvim_create_autocmd({ 'FocusGained', 'BufEnter' }, {
+    desc = 'Reload buffers whose file changed on disk (fixes stale Go buffers)',
+    callback = reload_outdated_buffers,
   })
 end
 
