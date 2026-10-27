@@ -19,6 +19,33 @@ function Suggestion:show()
   if not ok and not tostring(err):find('old_line', 1, true) then error(err) end
 end
 
+-- ponytail: 兜住 DeepSeek 新模型不按 avante 要求的 JSON 回复的情况。
+-- 建议请求里缓冲区的 path 是空的（avante suggestion.lua 写死 path = ""），
+-- 模型会以为文件不存在而想先查文件；但这个请求没声明任何工具，
+-- 于是 DeepSeek-V4.1-Flash 把工具调用当正文吐成 DSML：
+--   <｜｜DSML｜｜ invoke name="view"> ... </｜｜DSML｜｜ calls>
+-- avante 的解码器只认 JSON，解析失败就 Utils.error -> ERROR 级 vim.notify ->
+-- nvim_err_writeln，插入模式下直接弹 "Press ENTER or type command to continue"。
+-- 这里把 DSML 段剔掉；剔完没有 '[' 就回空列表，让解码器安静地认为"没有建议"。
+-- ponytail: 上游能解析 DSML 后删掉这段。
+local Utils = require 'avante.utils'
+local Llm = require 'avante.llm'
+local orig_stream = Llm.stream
+Llm.stream = function(opts)
+  if opts.mode ~= 'suggesting' then return orig_stream(opts) end
+  local on_chunk, on_stop = opts.on_chunk, opts.on_stop
+  local buf = ''
+  opts.on_chunk = function(chunk) buf = buf .. chunk end
+  opts.on_stop = function(stop_opts)
+    local cleaned = buf:gsub('<[^>]-DSML[^>]-calls>.-</[^>]-DSML[^>]-calls>', '')
+    cleaned = Utils.trim_think_content(cleaned)
+    if not cleaned:find('[', 1, true) then cleaned = '[]' end
+    if on_chunk then on_chunk(cleaned) end
+    if on_stop then on_stop(stop_opts) end
+  end
+  return orig_stream(opts)
+end
+
 require('avante').setup {
   provider = 'deepseek',
 
