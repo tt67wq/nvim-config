@@ -1065,7 +1065,10 @@ do
   -- require('luasnip.loaders.from_vscode').lazy_load()
 
   -- [[ Autocomplete Engine ]]
-  vim.pack.add { { src = gh 'saghen/blink.cmp', version = vim.version.range '1.*' } }
+  -- blink.cmp v2 lives on main (no v2 tag yet); v2 needs saghen/blink.lib.
+  -- No cargo build needed: fuzzy.implementation = 'lua' never loads the rust lib.
+  vim.pack.add { gh 'saghen/blink.lib' }
+  vim.pack.add { { src = gh 'saghen/blink.cmp', version = 'main' } }
   require('blink.cmp').setup {
     keymap = {
       -- 'default' (recommended) for mappings similar to built-in completions
