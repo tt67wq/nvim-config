@@ -772,6 +772,18 @@ do
 
   -- Shortcut for searching your Neovim configuration files
   vim.keymap.set('n', '<leader>sn', function() builtin.find_files { cwd = vim.fn.stdpath 'config', follow = true } end, { desc = '[S]earch [N]eovim files' })
+
+  -- [[ Find & Replace ]]
+  --
+  -- grug-far: dedicated search & replace UI. Opens a vertical split with a search
+  -- input on the left and a replacement input on the right; search is debounced and
+  -- shows a diff preview, <localleader>r applies it. Visual mode pre-fills the
+  -- search string with the selection (use :GrugFarWithin to stay inside the range).
+  -- Docs: https://github.com/MagicDuck/grug-far.nvim
+  vim.pack.add { gh 'MagicDuck/grug-far.nvim' }
+
+  vim.keymap.set('n', '<leader>sR', ':GrugFar<cr>', { desc = '[S]earch and [R]eplace' })
+  vim.keymap.set('x', '<leader>sR', ':GrugFar<cr>', { desc = '[S]earch and [R]eplace (selection)' })
 end
 
 -- ============================================================
