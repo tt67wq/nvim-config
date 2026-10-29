@@ -6,7 +6,7 @@
       "version": "2.0.0 - 3.0.0"
     },
     "avante.nvim": {
-      "rev": "0b53c4e0cd61d92fa70c8a2721aa2276c1c31562",
+      "rev": "62a7f9e78aa9f023cf56b67bfab9c3d24efbc3e3",
       "src": "https://github.com/yetone/avante.nvim"
     },
     "base16-nvim": {
@@ -59,7 +59,7 @@
       "src": "https://github.com/ColinKennedy/mega.logging"
     },
     "mini.nvim": {
-      "rev": "ed8683521996657ce774e5eec9d2f9b1b5ecef82",
+      "rev": "a03ad899bda446b5a81cfa99d8aeeb92241522f3",
       "src": "https://github.com/nvim-mini/mini.nvim"
     },
     "neo-tree.nvim": {
@@ -73,7 +73,7 @@
       "version": ">=0.0.0"
     },
     "nvim-lspconfig": {
-      "rev": "77b7432d4770d23b277d37923e5a08a442d8bb07",
+      "rev": "4b2b045b8ceb035f5c8bc9cab19b95706bfa6a19",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-treesitter": {
