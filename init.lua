@@ -882,7 +882,7 @@ do
   --  See `:help lsp-config` for information about keys and how to configure
   ---@type table<string, vim.lsp.Config>
   local servers = {
-    -- clangd = {},
+    clangd = {}, -- C/C++ language server (auto-installed by mason)
     gopls = {}, -- Go language server (auto-installed by mason)
     ruff = {}, -- Python linter + import sorter (auto-installed by mason)
 
@@ -1008,6 +1008,8 @@ do
         -- lua = true,
         python = true, -- formatted by ruff
         go = true, -- formatted by gopls
+        c = true, -- formatted by clangd
+        cpp = true, -- formatted by clangd
       }
       if enabled_filetypes[vim.bo[bufnr].filetype] then
         return { timeout_ms = 500 }
