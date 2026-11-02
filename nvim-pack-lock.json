@@ -5,10 +5,6 @@
       "src": "https://github.com/L3MON4D3/LuaSnip",
       "version": "2.0.0 - 3.0.0"
     },
-    "avante.nvim": {
-      "rev": "f1bebb557f35f1c1294cbb28272bdc246e174939",
-      "src": "https://github.com/yetone/avante.nvim"
-    },
     "base16-nvim": {
       "rev": "7183774e90841f4bd27a47cb6e75cf532fd1192d",
       "src": "https://github.com/RRethy/base16-nvim"
@@ -50,14 +46,6 @@
       "rev": "2a6940af80375532e5e9e7c1f2fc6319a1b7a69d",
       "src": "https://github.com/mason-org/mason.nvim"
     },
-    "mega.cmdparse": {
-      "rev": "47ea5b1b23059fbb79a8e262002f32e7cd8aed90",
-      "src": "https://github.com/ColinKennedy/mega.cmdparse"
-    },
-    "mega.logging": {
-      "rev": "194ad8c300186e73c3eb1ebeb3ede42eb219be3b",
-      "src": "https://github.com/ColinKennedy/mega.logging"
-    },
     "mini.nvim": {
       "rev": "6d5a29e86a7352739506c28e0bc50fe214b5216f",
       "src": "https://github.com/nvim-mini/mini.nvim"
@@ -89,10 +77,6 @@
     "rose-pine": {
       "rev": "ff483051a47e27d84bdef47703538df1ed9f4a47",
       "src": "https://github.com/rose-pine/neovim"
-    },
-    "snacks.nvim": {
-      "rev": "882c996cf28183f4d63640de0b4c02ec886d01f2",
-      "src": "https://github.com/folke/snacks.nvim"
     },
     "tango-morning.vim": {
       "rev": "514ab2962b48cd89b9f34bf9947dbd1f6ca353ef",

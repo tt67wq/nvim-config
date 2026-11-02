@@ -446,17 +446,6 @@ do
         return
       end
 
-      -- avante 需要原生库（libAvanteTemplates / Tokenizers / RepoMap / Html2md）。
-      -- 官方预编译包在 macOS 上链接了 nix 的 libiconv，dlopen 会失败，所以本地 cargo 编译。
-      -- CARGO_NET_GIT_FETCH_WITH_CLI=true：走系统 git（cargo 内置 git 拉不动 ssh 依赖）。
-      if name == 'avante.nvim' then
-        if vim.fn.executable 'cargo' == 1 then
-          run_build(name, { 'env', 'CARGO_NET_GIT_FETCH_WITH_CLI=true', 'make', 'luajit' }, ev.data.path)
-        else
-          run_build(name, { 'bash', 'build.sh' }, ev.data.path)
-        end
-        return
-      end
     end,
   })
 end
@@ -1089,9 +1078,8 @@ do
       -- fallback：菜单没开时回落到原本的全局映射，mini.pairs 的补全括号照常。
       ['<CR>'] = { 'accept', 'fallback' },
 
-      -- <Tab> 接受补全候选；菜单没开时 fallback 到 avante 的全局 <Tab>（AI ghost text）。
-      -- blink 的映射是 buffer-local（InsertEnter 时写入，优先级高于全局），
-      -- 所以菜单开着时走 blink，菜单关着时走 avante。
+      -- <Tab> 接受补全候选；菜单没开时 fallback = 插入制表符。
+      -- blink 的映射是 buffer-local（InsertEnter 时写入，优先级高于全局）。
       ['<Tab>'] = { 'accept', 'fallback' },
 
       -- For more advanced Luasnip keymaps (e.g. selecting choice nodes, expansion) see:
