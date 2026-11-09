@@ -1,0 +1,6 @@
+local p = vim.pack.get()
+local f = io.open("/tmp/packdump.txt", "w")
+f:write("count=" .. tostring(#p) .. string.char(10))
+f:write(vim.inspect(p[1]))
+f:write(vim.inspect(p[2]))
+f:close()
