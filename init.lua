@@ -466,7 +466,7 @@ vim.pack.add {
 
 -- ============================================================
 -- SECTION 4: UI / CORE UX PLUGINS
--- guess-indent, gitsigns, which-key, colorscheme, todo-comments, mini modules
+-- guess-indent, gitsigns, which-key, colorscheme, mini modules
 -- ============================================================
 do
   -- [[ Installing and Configuring Plugins ]]
@@ -558,10 +558,6 @@ do
 
   -- [[ Colorscheme ]]
   -- 主题在 lua/custom/plugins/themes.lua 里管：启动随机选一个，<leader>ts 手动切换。
-
-  -- Highlight todo, notes, etc in comments
-  vim.pack.add { gh 'folke/todo-comments.nvim' }
-  require('todo-comments').setup { signs = false }
 
   -- [[ mini.nvim ]]
   --  A collection of various small independent plugins/modules
@@ -661,7 +657,6 @@ do
   ---@type (string | vim.pack.Spec)[]
   local telescope_plugins = {
     gh 'nvim-telescope/telescope.nvim',
-    gh 'nvim-telescope/telescope-ui-select.nvim',
   }
   if vim.fn.executable 'make' == 1 then table.insert(telescope_plugins, gh 'nvim-telescope/telescope-fzf-native.nvim') end
 
@@ -679,14 +674,10 @@ do
     --   },
     -- },
     -- pickers = {}
-    extensions = {
-      ['ui-select'] = { require('telescope.themes').get_dropdown() },
-    },
   }
 
   -- Enable Telescope extensions if they are installed
   pcall(require('telescope').load_extension, 'fzf')
-  pcall(require('telescope').load_extension, 'ui-select')
 
   -- See `:help telescope.builtin`
   local builtin = require 'telescope.builtin'
@@ -793,10 +784,6 @@ do
   --
   -- If you're wondering about lsp vs treesitter, you can check out the wonderfully
   -- and elegantly composed help section, `:help lsp-vs-treesitter`
-
-  -- Useful status updates for LSP.
-  vim.pack.add { gh 'j-hui/fidget.nvim' }
-  require('fidget').setup {}
 
   --  This function gets run when an LSP attaches to a particular buffer.
   --    That is to say, every time a new file is opened that is associated with
