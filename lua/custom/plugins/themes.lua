@@ -3,28 +3,12 @@
 -- base16-nvim 自带 367 个 base16-* 主题，这里只把主流色系的挑进轮换，其余用 <leader>ts 手选
 
 vim.pack.add {
-  'https://github.com/folke/tokyonight.nvim',
-  'https://github.com/vim-scripts/tango-morning.vim',
-  -- 显式给 name：URL 末段是 neovim，否则插件目录会被命名成 neovim
-  { src = 'https://github.com/rose-pine/neovim', name = 'rose-pine' },
   'https://github.com/RRethy/base16-nvim',
 }
 
 -- 每项为 { 主题名, 背景深浅 }
--- 背景必须在加载前设好：rose-pine 按 vim.o.background 选调色板，
--- base16 干脆不设该选项，而 lualine/snacks 又按该选项选深浅样式
+-- 背景必须在加载前设好：base16 不设该选项，而 lualine/snacks 又按该选项选深浅样式
 local schemes = {
-  { 'tango-morning', 'light' },
-  { 'tokyonight-day', 'light' },
-  { 'tokyonight-moon', 'dark' },
-  { 'tokyonight-night', 'dark' },
-  { 'tokyonight-storm', 'dark' },
-
-  -- 用 rose-pine-main 而不是裸 rose-pine：裸名不传 variant，会跟着 vim.o.background 变
-  { 'rose-pine-main', 'dark' },
-  { 'rose-pine-dawn', 'light' },
-  { 'rose-pine-moon', 'dark' },
-
   { 'base16-tokyo-night-dark', 'dark' },
   { 'base16-tokyo-night-moon', 'dark' },
   { 'base16-gruvbox-dark', 'dark' },
@@ -67,7 +51,7 @@ vim.api.nvim_create_autocmd('ColorScheme', {
 
 math.randomseed(os.time() + os.clock() * 1000 % 1000)
 local pick = schemes[math.random(#schemes)]
--- 先设再加载：rose-pine 之类按 background 选调色板
+-- 先设 background 再加载主题，lualine/snacks 按它选深浅样式
 vim.o.background = pick[2]
 vim.cmd.colorscheme(pick[1])
 
