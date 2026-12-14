@@ -592,34 +592,13 @@ do
   -- - sr)'  - [S]urround [R]eplace [)] [']
   require('mini.surround').setup()
 
-  -- Comment/uncomment lines and ranges.
-  --
-  -- - gc  - toggle comment on current line
-  -- - gcc - comment current line
-  -- - dgc - delete whole comment block (textobject)
-  require('mini.comment').setup()
-
+  -- 注释用内置 gc/gcc（0.10+），dgc 文本对象不再有。
   -- Auto pairs for brackets, quotes and surrounding.
   -- ponytail: replaces nvim-autopairs (kickstart/plugins/autopairs.lua stays unused).
   require('mini.pairs').setup()
 
-  -- Diff mode: compare a buffer against another buffer or file.
-  -- Mappings are global but only act in diff buffers: gh/gH apply/reset hunks,
-  -- [h ]h [H ]H jump between hunks.
-  require('mini.diff').setup()
-
-  -- Simple and easy statusline.
-  --  You could remove this setup call if you don't like it,
-  --  and try some other statusline plugin
-  local statusline = require 'mini.statusline'
-  -- Set `use_icons` to true if you have a Nerd Font
-  statusline.setup { use_icons = vim.g.have_nerd_font }
-
-  -- You can configure sections in the statusline by overriding their
-  -- default behavior. For example, here we set the section for
-  -- cursor location to LINE:COLUMN
-  ---@diagnostic disable-next-line: duplicate-set-field
-  statusline.section_location = function() return '%2l:%-2v' end
+  -- 内置 statusline，只保留「行:列」。
+  vim.o.statusline = '%f %h%m%r%=%l:%v %P'
 
   -- ... and there is more!
   --  Check out: https://github.com/nvim-mini/mini.nvim
