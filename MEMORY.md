@@ -1,2 +1,3 @@
 - [2026-12-14] 踩坑: vim.pack lock_sync 按共享安装目录补回 lockfile，删插件须 vim.pack.del() 或隔离 XDG_DATA_HOME 测试 — ISSUE-1/nvim-slim-1
 - [2026-12-14] 选型: nvim 插件 25→19，主题只留 base16-nvim；合并冲突解法=保留用户更新 revs+删 6 条目 — nvim-slim-1
+- [2026-12-14] 选型: mini comment/diff/statusline 三模块换内置 gc/gitsigns/statusline（配置级精简，mini.nvim 保留，19 插件不变）；statusline 不再显示 mode/诊断/git 分支属预期取舍 — nvim-slim-2
